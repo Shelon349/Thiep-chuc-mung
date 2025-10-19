@@ -1,0 +1,36 @@
+nextStep();
+            }
+        }
+
+        // PHẦN 3: JAVASCRIPT cho Hiệu ứng Hoa Rơi
+        const numberOfPetals = 30; // Số lượng cánh hoa
+        for (let i = 0; i < numberOfPetals; i++) {
+            createPetal();
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal'); // Hoặc 'heart-petal' nếu bạn muốn hình trái tim
+            document.body.appendChild(petal);
+
+            const startX = Math.random() * window.innerWidth;
+            const endX = startX + (Math.random() - 0.5) * 200; // Rơi lệch trái/phải một chút
+            const duration = Math.random() * 10 + 10; // Thời gian rơi từ 10s đến 20s
+            const delay = Math.random() * 15; // Độ trễ để các cánh hoa không rơi cùng lúc
+
+            petal.style.left = `${startX}px`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.animationDelay = `${delay}s`;
+            petal.style.setProperty('--x-start', '0px');
+            petal.style.setProperty('--x-end', `${endX - startX}px`);
+
+            // Xóa cánh hoa sau khi rơi để tránh tràn DOM và tạo lại
+            petal.addEventListener('animationend', () => {
+                petal.remove();
+                createPetal(); // Tạo cánh hoa mới
+            });
+        }
+
+    </script>
+</body>
+</html>
